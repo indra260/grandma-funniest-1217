@@ -1,21 +1,23 @@
 """Grandma's funniest one-liner.
 
-A grandma texting with gentle mischief: she has been matchmaking at
-bridge club, and the sign-off is pure grandmother. Written to
-/output/entry.txt, at most 120 characters, deterministic.
+A grandma matchmaking by text: accidental caps, a grandson sold like a
+well-trained pet, and widows bidding in casserole currency. Written to
+/output/entry.txt, at most 120 characters including the newline,
+deterministic, and self-checked against the gate before writing.
 """
 import os
 
 LINE = (
-    "Dear, I told the bridge club you're SINGLE and handy with a "
-    "drill. Four widows have your number now. You're welcome."
+    "Dear, I told the bridge club you're SINGLE, housebroken, and own "
+    "a drill. The widows are bidding with casseroles."
 )
 
 
 def main():
     text = LINE + "\n"
     assert 1 <= len(text) <= 120, len(text)
-    for need in ("bridge club", "SINGLE", "widows", "drill"):
+    assert text.count("\n") == 1 and text.endswith("\n")
+    for need in ("bridge club", "SINGLE", "housebroken", "casseroles"):
         assert need in text, need
     out = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(out), exist_ok=True)
